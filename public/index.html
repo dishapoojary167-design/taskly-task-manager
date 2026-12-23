@@ -1,0 +1,478 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>Taskly — your day, in focus</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+
+  <body>
+    <main class="page-shell">
+
+      <!-- AUTHENTICATION VIEW -->
+      <section id="auth-view" class="auth-view">
+        <a class="brand" href="/" aria-label="Taskly home">
+          <span class="brand-mark">✓</span>
+          <span>taskly</span>
+        </a>
+
+        <div class="auth-card">
+          <p class="eyebrow">A LITTLE MORE FOCUS</p>
+          <h1 id="auth-title">Welcome back</h1>
+
+          <p id="auth-description" class="muted">
+            Sign in to see what you need to get done.
+          </p>
+
+          <div class="auth-tabs" role="group" aria-label="Account option">
+            <button class="auth-tab is-active" type="button" data-auth-mode="login">
+              Sign in
+            </button>
+
+            <button class="auth-tab" type="button" data-auth-mode="register">
+              Create account
+            </button>
+          </div>
+
+          <form id="auth-form">
+            <label id="name-field" class="field" hidden>
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" maxlength="80" />
+            </label>
+
+            <label class="field">
+              <span>Email address</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="8"
+                maxlength="128"
+                required
+              />
+              <small>Use at least 8 characters.</small>
+            </label>
+
+            <p id="auth-error" class="form-message" role="alert"></p>
+
+            <button
+              id="auth-submit"
+              class="button button-primary button-wide"
+              type="submit"
+            >
+              Sign in
+            </button>
+          </form>
+        </div>
+
+        <p class="auth-footer">
+          Your tasks are private to your account.
+        </p>
+      </section>
+
+
+      <!-- MAIN APPLICATION -->
+      <section id="app-view" class="app-view" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+          <a class="brand" href="/" aria-label="Taskly home">
+            <span class="brand-mark">✓</span>
+            <span>taskly</span>
+          </a>
+
+          <p class="sidebar-label">WORKSPACE</p>
+
+          <nav class="side-nav" aria-label="Task filters">
+
+            <button class="nav-item is-active" type="button" data-filter="all">
+              <span aria-hidden="true">▦</span>
+              All tasks
+              <span id="count-all" class="nav-count">0</span>
+            </button>
+
+            <button class="nav-item" type="button" data-filter="todo">
+              <span aria-hidden="true">○</span>
+              To do
+              <span id="count-todo" class="nav-count">0</span>
+            </button>
+
+            <button class="nav-item" type="button" data-filter="in_progress">
+              <span aria-hidden="true">◷</span>
+              In progress
+              <span id="count-progress" class="nav-count">0</span>
+            </button>
+
+            <button class="nav-item" type="button" data-filter="done">
+              <span aria-hidden="true">✓</span>
+              Completed
+              <span id="count-done" class="nav-count">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="history">
+              <span aria-hidden="true">◷</span>
+              Task History
+              <span id="count-history" class="nav-count">0</span>
+            </button>
+
+          </nav>
+
+          <div class="sidebar-bottom">
+
+            <div class="user-card">
+              <span id="user-avatar" class="avatar">D</span>
+
+              <span class="user-copy">
+                <strong id="user-name">Your account</strong>
+                <small id="user-email">Signed in</small>
+              </span>
+            </div>
+            <!-- THEME SELECTOR -->
+<div class="theme-control">
+  <label for="theme-select">
+    <span aria-hidden="true">◐</span>
+    Appearance
+  </label>
+
+  <select id="theme-select" aria-label="Choose appearance">
+    <option value="system">System Default</option>
+    <option value="light">Light Mode</option>
+    <option value="dark">Dark Mode</option>
+  </select>
+</div>
+
+            <button
+              id="logout-button"
+              class="button button-quiet button-wide"
+              type="button"
+            >
+              Sign out
+            </button>
+
+          </div>
+        </aside>
+
+
+        <!-- MAIN WORKSPACE -->
+        <div class="workspace">
+
+          <!-- HEADER -->
+          <header class="topbar">
+
+            <div>
+              <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+              <h1 id="greeting">Today’s focus</h1>
+            </div>
+
+            <div class="topbar-actions">
+
+              <!-- NOTIFICATION BUTTON -->
+              <button
+                id="notification-toggle"
+                class="notification-button"
+                type="button"
+                aria-label="Open notifications"
+                aria-expanded="false"
+              >
+                <span aria-hidden="true">♧</span>
+                <span id="notification-count" class="notification-badge" hidden>
+                  0
+                </span>
+              </button>
+
+              <button
+                id="add-task-button"
+                class="button button-primary"
+                type="button"
+              >
+                <span aria-hidden="true">+</span>
+                New task
+              </button>
+
+            </div>
+          </header>
+
+
+          <!-- NOTIFICATION CENTRE -->
+          <section id="notification-panel" class="notification-panel" hidden>
+
+            <div class="notification-heading">
+              <div>
+                <p class="eyebrow">STAY ON TRACK</p>
+                <h2>Notifications</h2>
+              </div>
+
+              <button
+                id="notification-close"
+                class="icon-button"
+                type="button"
+                aria-label="Close notifications"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="notification-settings">
+              <div>
+                <strong>Browser notifications</strong>
+                <p class="muted">
+                  Get reminders about your upcoming deadlines.
+                </p>
+              </div>
+
+              <button
+                id="notification-permission"
+                class="button button-secondary"
+                type="button"
+              >
+                Enable notifications
+              </button>
+            </div>
+
+            <div id="notification-list" class="notification-list">
+              <p class="muted">No notifications yet.</p>
+            </div>
+
+          </section>
+
+
+          <!-- WELCOME AND OVERALL PROGRESS -->
+          <section class="welcome-panel">
+
+            <div class="welcome-content">
+
+              <p class="eyebrow">SMALL STEPS ADD UP</p>
+
+              <h2>Make room for what matters.</h2>
+
+              <p class="muted">
+                Choose a task, take the next step, and keep moving.
+              </p>
+
+              <!-- OVERALL PROGRESS -->
+              <div class="overall-progress-section">
+
+                <div class="overall-progress-heading">
+                  <strong>Overall progress</strong>
+
+                  <span id="overall-progress-percent">0%</span>
+                </div>
+
+                <div
+                  class="overall-progress-track"
+                  role="progressbar"
+                  aria-label="Overall task progress"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  id="overall-progress-container"
+                >
+                  <div
+                    id="overall-progress-bar"
+                    class="overall-progress-fill"
+                  ></div>
+                </div>
+
+                <small id="overall-progress-caption">
+                  Keep going! Every small step counts.
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <!-- COMPLETED TASK COUNTER -->
+            <div class="progress-card">
+
+              <span class="progress-ring" aria-hidden="true">✓</span>
+
+              <span>
+                <strong id="progress-text">0 of 0</strong>
+                <small>tasks complete</small>
+              </span>
+
+            </div>
+
+          </section>
+
+
+          <!-- TASK SECTION -->
+          <section class="task-section" aria-labelledby="tasks-heading">
+
+            <div class="section-heading">
+
+              <div>
+                <p class="eyebrow">YOUR LIST</p>
+                <h2 id="tasks-heading">All tasks</h2>
+              </div>
+
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  id="task-search"
+                  type="search"
+                  placeholder="Find a task…"
+                />
+              </label>
+
+            </div>
+
+            <p id="app-message" class="form-message" role="status"></p>
+
+            <!-- TASK CARDS WILL BE RENDERED HERE -->
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+
+            <div id="empty-state" class="empty-state" hidden>
+
+              <span class="empty-icon" aria-hidden="true">✳</span>
+
+              <h3>Nothing on this list yet</h3>
+
+              <p class="muted">
+                Add a task and it’ll show up here.
+              </p>
+
+              <button
+                class="button button-secondary"
+                type="button"
+                data-open-task
+              >
+                Create your first task
+              </button>
+
+            </div>
+
+          </section>
+
+
+          <footer class="workspace-footer">
+            Built for your next small win.
+          </footer>
+
+        </div>
+      </section>
+
+
+      <!-- CREATE / EDIT TASK DIALOG -->
+      <dialog id="task-dialog" class="task-dialog">
+
+        <form id="task-form">
+
+          <div class="dialog-heading">
+
+            <div>
+              <p class="eyebrow">KEEP IT MOVING</p>
+              <h2 id="dialog-title">Create a task</h2>
+            </div>
+
+            <button
+              id="close-dialog"
+              class="icon-button"
+              type="button"
+              aria-label="Close"
+            >
+              ×
+            </button>
+
+          </div>
+
+          <input name="task-id" type="hidden" />
+
+          <label class="field">
+            <span>Task title</span>
+
+            <input
+              name="title"
+              type="text"
+              maxlength="120"
+              placeholder="What needs doing?"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Notes <small>(optional)</small></span>
+
+            <textarea
+              name="description"
+              rows="4"
+              maxlength="1000"
+              placeholder="Add a little detail…"
+            ></textarea>
+          </label>
+
+          <div class="field-row">
+
+            <label class="field">
+              <span>Status</span>
+
+              <select name="status">
+                <option value="todo">To do</option>
+                <option value="in_progress">In progress</option>
+                <option value="done">Completed</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Priority</span>
+
+              <select name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+          </div>
+
+          <label class="field">
+            <span>Due date <small>(optional)</small></span>
+
+            <input name="due_date" type="date" />
+          </label>
+
+          <p id="task-error" class="form-message" role="alert"></p>
+
+          <div class="dialog-actions">
+
+            <button
+              id="cancel-dialog"
+              class="button button-secondary"
+              type="button"
+            >
+              Cancel
+            </button>
+
+            <button
+              id="save-task-button"
+              class="button button-primary"
+              type="submit"
+            >
+              Save task
+            </button>
+
+          </div>
+
+        </form>
+      </dialog>
+
+    </main>
+  </body>
+</html>
+

@@ -1,0 +1,17 @@
+{
+  "name": "task2-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive task management app for the Thiranex Task 2 project.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
